@@ -9,6 +9,12 @@ public class PrestationExpress extends Prestation {
         this.nettoyerInterieur = nettoyerInterieur;
     }
 
+    public double nettoyage() {
+        double prix = super.nettoyage();
+        if (nettoyerInterieur) prix += interieur();
+        return prix;
+    }
+
     @Override
     public String toString() {
         return "Prestation express categorie " + getCategorieVehicule() + " ; Nettoyer interieur : " + nettoyerInterieur;

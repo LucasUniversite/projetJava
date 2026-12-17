@@ -1,6 +1,11 @@
 import client.Client;
 import etablissement.Etablissement;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+
 public class Main {
     public static void main() {
 
@@ -34,5 +39,22 @@ public class Main {
 
         // Recherche d'un client inexistant
         System.out.println(station.rechercher("Durand", "0600000000"));
+
+
+        LocalDate demain = LocalDate.now().plusDays(1);
+        if (demain.getDayOfWeek() == DayOfWeek.MONDAY) demain = demain.plusDays(1);
+
+        Client c = station.rechercher("Dupont", "0622222222");
+
+        LocalDateTime creneau = station.rechercher(demain);
+        System.out.println(station.ajouter(c, creneau, "A", true));
+
+        creneau = station.rechercher(LocalTime.of(14, 0));
+        System.out.println(station.ajouter(c, creneau, "B"));
+
+        creneau = station.rechercher(LocalTime.of(15, 0));
+        System.out.println(station.ajouter(c, creneau, "A", 3));
+
+        System.out.println(station);
     }
 }
