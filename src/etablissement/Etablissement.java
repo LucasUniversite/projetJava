@@ -1,12 +1,6 @@
 package etablissement;
 
 import client.Client;
-import prestation.Prestation;
-import prestation.PrestationExpress;
-import prestation.PrestationSale;
-import prestation.PrestationTresSale;
-import rendezvous.RendezVous;
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -19,6 +13,10 @@ import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.Scanner;
+import prestation.PrestationExpress;
+import prestation.PrestationSale;
+import prestation.PrestationTresSale;
+import rendezvous.RendezVous;
 
 public class Etablissement {
 
@@ -36,7 +34,7 @@ public class Etablissement {
     }
 
     // Redemande la saisie tant que ce n'est pas un entier entre min et max
-    private int lireEntier(int min, int max) {
+    public int lireEntier(int min, int max) {
         while (true) {
             if (sc.hasNextInt()) {
                 int n = sc.nextInt();
@@ -55,7 +53,7 @@ public class Etablissement {
     }
 
     // Le texte ne doit pas etre vide ni contenir ":", qui separe les informations dans les fichiers
-    private String lireTexte() {
+    public String lireTexte() {
         String texte = lireLigne();
         while (texte.isEmpty() || texte.contains(":")) {
             System.out.println("Saisie invalide, entrer un texte non vide et sans \":\" : ");
