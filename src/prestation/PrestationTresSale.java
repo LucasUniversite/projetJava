@@ -24,6 +24,11 @@ public class PrestationTresSale extends PrestationSale {
     }
 
     @Override
+    public String versFichier() {
+        return getCategorieVehicule() + " : " + typeSalissure + " : " + prixVersFichier();
+    }
+
+    @Override
     public String toString() {
         return "Prestation tres sale categorie " + getCategorieVehicule() + " ; Type de salissure " + typeSalissure;
     }

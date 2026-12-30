@@ -24,6 +24,14 @@ public class Client {
 
 
 
+    public String versFichier() {
+        return numClient + " : " + nom + " : " + telephone + (adresse != null ? " : " + adresse : "");
+    }
+
+  public int getNumClient() {
+    return numClient;
+    }
+
   public String getNom() {
     return nom;
     }

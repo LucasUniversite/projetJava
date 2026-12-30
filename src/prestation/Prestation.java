@@ -36,6 +36,17 @@ public class Prestation {
         return lavage() + sechage();
     }
 
+    // Prix sans decimale inutile : 60 au lieu de 60.0, mais 94.75 reste 94.75
+    protected String prixVersFichier() {
+        double prix = nettoyage();
+        if (prix == (int) prix) return "" + (int) prix;
+        return "" + prix;
+    }
+
+    public String versFichier() {
+        return categorieVehicule + " : " + prixVersFichier();
+    }
+
     public String toString() {
         return "Prestation categorie " + categorieVehicule;
     }

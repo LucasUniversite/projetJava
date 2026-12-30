@@ -16,6 +16,11 @@ public class PrestationExpress extends Prestation {
     }
 
     @Override
+    public String versFichier() {
+        return getCategorieVehicule() + " : " + nettoyerInterieur + " : " + prixVersFichier();
+    }
+
+    @Override
     public String toString() {
         return "Prestation express categorie " + getCategorieVehicule() + " ; Nettoyer interieur : " + nettoyerInterieur;
     }
